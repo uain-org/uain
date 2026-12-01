@@ -72,5 +72,6 @@ class DispatchTests(unittest.TestCase):
   factory=Mock();config=object();fake={'UAIN_STORAGE_ACCESS_KEY_ID':b'fictional-id','UAIN_STORAGE_SECRET_ACCESS_KEY':b'fictional-secret'}
   with patch.dict(sys.modules,{'boto3':types.SimpleNamespace(client=factory)}),patch.object(module,'kubernetes_secret',return_value=fake):
    module.s3(config=config);self.assertIs(factory.call_args.kwargs['config'],config);self.assertEqual(factory.call_args.kwargs['endpoint_url'],'https://nyc3.digitaloceanspaces.com');self.assertEqual(factory.call_args.kwargs['region_name'],'nyc3')
+   fake['UAIN_STORAGE_ENDPOINT']=b'http://10.98.0.2:9000';module.s3();self.assertEqual(factory.call_args.kwargs['endpoint_url'],'http://10.98.0.2:9000');self.assertEqual(factory.call_args.kwargs['region_name'],'us-east-1')
    module.s3();self.assertNotIn('config',factory.call_args.kwargs)
 if __name__=='__main__':unittest.main()

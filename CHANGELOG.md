@@ -1,3 +1,13 @@
+## 2026-12-01 — Off-host backups move to SILO on uain-db-1
+
+The `uain` bucket moves from DigitalOcean Spaces (no longer ours) to SILO, the maintained MinIO fork, on uain-db-1 at `http://10.98.0.2:9000`, reachable only over WireGuard. `uain-env` now carries `UAIN_STORAGE_ENDPOINT` (and optionally `UAIN_STORAGE_REGION`).
+
+- `ops/custody/custody.py`: `s3()` reads the endpoint and region from `uain-env`; without them it keeps the old Spaces values. Node backups, custody backups and SQL cutoffs follow it.
+- `ops/custody/evidence.py`: the evidence backup takes the same endpoint; `ops/evidence/store.py` `offsite_target()` accepts plain HTTP only to an address in 10.98.0.0/24, otherwise the public HTTPS rule as before. Pins in `FILES` updated.
+- `services/pilot`: an IP address endpoint is addressed path style. Production and the backup workflow default to the new endpoint.
+- The bucket expires `node-backups/`, `backups/uain-backup-` and `custody/` objects after 7 days (a SILO lifecycle rule); `evidence/` and `backups/cutoff/` are kept. The last 7 days, the evidence bundle and the October cutoffs were copied over and checked by sha256 and size.
+- Only `/opt/uain-custody/custody.py` changes on the host, with the two manifests that pin it (`project-organizations-sources.json`, `survey-attester-sources.json`). The release copies used by the central reviewer, launchers and fund manager keep their own `custody.py`, never call `s3()`, and are not re-pinned; `sourcePinsDigest` is unchanged.
+
 ## 2026-11-23 — Check cited paper text in research reviews
 
 The research reviewer retrieves abstracts for structured DOI, arXiv and PubMed citations from their record APIs and checks whether the passages support the submission's claims. An approval requires a matching passage for each paper used as evidence. If the reviewer cannot verify the claim from the available text, it asks the author for more evidence through the existing review flow.

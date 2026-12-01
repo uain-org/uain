@@ -47,3 +47,13 @@ test('a refusal names the S3 error code', async () => {
     new Response('<Error><Code>AccessDenied</Code></Error>', { status: 403 }));
   await assert.rejects(s.put('x', 'y'), /answered 403 AccessDenied/);
 });
+
+test('an IP address endpoint is addressed path style', async () => {
+  const seen = [];
+  const s = objectStorage({ ...config, endpoint: 'http://10.98.0.2:9000' }, async (url, init) => {
+    seen.push({ url, init });
+    return new Response('', { status: 200 });
+  });
+  await s.put('custody/x.tar', 'hello');
+  assert.equal(seen[0].url, 'http://10.98.0.2:9000/uain/custody/x.tar');
+});

@@ -31,7 +31,7 @@ def prepare(root,plan,destination,key):
 def remote_settings(env):
  required=['UAIN_BACKUP_S3_ENDPOINT','UAIN_BACKUP_S3_BUCKET','UAIN_BACKUP_S3_ACCESS_KEY_ID','UAIN_BACKUP_S3_SECRET_ACCESS_KEY']
  if any(not env.get(k) for k in required):raise ValueError('custody offsite configuration required')
- store.public_target(env['UAIN_BACKUP_S3_ENDPOINT'])
+ store.offsite_target(env['UAIN_BACKUP_S3_ENDPOINT'])
  bucket=env['UAIN_BACKUP_S3_BUCKET'];prefix=env.get('UAIN_BACKUP_S3_PREFIX','').strip('/')
  if not re.fullmatch(r'[a-z0-9][a-z0-9.-]{1,62}',bucket) or prefix and (not re.fullmatch(r'[A-Za-z0-9_./-]{1,200}',prefix) or '..' in prefix.split('/')):raise ValueError('fixed offsite evidence destination required')
  mapped={'RCLONE_CONFIG_OFFSITE_TYPE':'s3','RCLONE_CONFIG_OFFSITE_PROVIDER':'Other','RCLONE_CONFIG_OFFSITE_ENDPOINT':env['UAIN_BACKUP_S3_ENDPOINT'],'RCLONE_CONFIG_OFFSITE_REGION':env.get('UAIN_BACKUP_S3_REGION',''),'RCLONE_CONFIG_OFFSITE_ACCESS_KEY_ID':env['UAIN_BACKUP_S3_ACCESS_KEY_ID'],'RCLONE_CONFIG_OFFSITE_SECRET_ACCESS_KEY':env['UAIN_BACKUP_S3_SECRET_ACCESS_KEY']}

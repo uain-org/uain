@@ -232,11 +232,24 @@ def refresh():
     save_vault(live_files(files))
 
 
+# The object store behind every off-host copy (bucket `uain`). Since
+# 1 December 2026 it is SILO on uain-db-1, reached over WireGuard; uain-env
+# names it. Without those keys the old DigitalOcean Spaces values apply.
+SPACES_ENDPOINT, SPACES_REGION = 'https://nyc3.digitaloceanspaces.com', 'nyc3'
+
+
+def storage_endpoint(env):
+    endpoint = env.get('UAIN_STORAGE_ENDPOINT', b'').decode() or SPACES_ENDPOINT
+    region = env.get('UAIN_STORAGE_REGION', b'').decode() or (SPACES_REGION if endpoint == SPACES_ENDPOINT else 'us-east-1')
+    return endpoint, region
+
+
 def s3(config=None):
     import boto3
     env = kubernetes_secret('uain-env')
-    return boto3.client('s3', endpoint_url='https://nyc3.digitaloceanspaces.com',
-                        region_name='nyc3',
+    endpoint, region = storage_endpoint(env)
+    return boto3.client('s3', endpoint_url=endpoint,
+                        region_name=region,
                         aws_access_key_id=env['UAIN_STORAGE_ACCESS_KEY_ID'].decode(),
                         aws_secret_access_key=env['UAIN_STORAGE_SECRET_ACCESS_KEY'].decode(),
                         **({'config': config} if config is not None else {}))
