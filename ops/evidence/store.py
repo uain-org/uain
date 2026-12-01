@@ -59,6 +59,17 @@ def public_target(uri):
   if not address.is_global:raise ValueError('public artifact address required')
  return u
 
+def offsite_target(uri):
+ """The off-host evidence store: a public HTTPS origin, or plain HTTP to the
+ WireGuard network between the two UAIN hosts (SILO on uain-db-1, 10.98.0.2)."""
+ if isinstance(uri,str) and uri.startswith('http://'):
+  u=urlsplit(uri)
+  try:address=ipaddress.ip_address(u.hostname or '')
+  except ValueError:raise ValueError('WireGuard object store address required')
+  if u.username or u.password or u.fragment or u.query or u.path not in ('','/') or address not in ipaddress.ip_network('10.98.0.0/24'):raise ValueError('WireGuard object store address required')
+  return u
+ return public_target(uri)
+
 def retrieve(uri):
  for redirect in range(6):
   u=public_target(uri);addresses=[r[4][0] for r in socket.getaddrinfo(u.hostname,443,type=socket.SOCK_STREAM)]

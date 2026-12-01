@@ -60,7 +60,7 @@ jobs:
           # pilot's Spaces bucket (compose.yaml), under backups/, with the
           # pilot's key: off this machine, but that key can also delete. A
           # dedicated key that cannot delete replaces it (docs/store.md).
-          UAIN_BACKUP_S3_ENDPOINT: ${{ vars.UAIN_BACKUP_S3_ENDPOINT || 'https://nyc3.digitaloceanspaces.com' }}
+          UAIN_BACKUP_S3_ENDPOINT: ${{ vars.UAIN_BACKUP_S3_ENDPOINT || 'http://10.98.0.2:9000' }}
           UAIN_BACKUP_S3_BUCKET: ${{ vars.UAIN_BACKUP_S3_BUCKET || 'uain' }}
           UAIN_BACKUP_S3_PREFIX: ${{ vars.UAIN_BACKUP_S3_PREFIX || 'backups' }}
           UAIN_BACKUP_S3_REGION: ${{ vars.UAIN_BACKUP_S3_REGION }}

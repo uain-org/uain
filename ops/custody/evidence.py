@@ -8,7 +8,7 @@ and the storage secret are read, then verifies, uploads, downloads and
 restore-checks the public archive unlocked."""
 import contextlib,fcntl,hashlib,os,stat,subprocess,time
 from pathlib import Path
-FILES={'ops/evidence/backup.sh': '35284c7e620a8ad54920a39fab1b3b2b23c5385d50f122b9d05cb592f19a2294', 'ops/evidence/backup.py': 'cfaddf88ec861b9eab8c4cfe0a0444b4c8719e535106b58bbc56c74154011ca9', 'ops/evidence/store.py': 'f5a27dde497fb606dae88a75ccc179ccd9ef5b12bf4d9f4cabb3055794f2cbb3', 'ops/reset/archive.py': 'e9feb4979478019ce3acbc754540ce0233f8af278eee1e9755a5fc71e762f972'}
+FILES={'ops/evidence/backup.sh': '35284c7e620a8ad54920a39fab1b3b2b23c5385d50f122b9d05cb592f19a2294', 'ops/evidence/backup.py': 'bd8070cf1072b9bc1280765345f74cca03a685e009e4de19b86f0d73b3cceac2', 'ops/evidence/store.py': '574a877d99bc15e74f5f8ca51d39d3604f78de8c2c9fb89e9df9c8c0921dfb04', 'ops/reset/archive.py': 'e9feb4979478019ce3acbc754540ce0233f8af278eee1e9755a5fc71e762f972'}
 # Same bytes and pin as before, at a path no test-folder cleanup touches: the
 # copy under /opt/uain-test was removed on 9 November 2026 and every daily run
 # failed (CHANGELOG.md#evidence-backup-failing-20261110).
@@ -41,9 +41,12 @@ def environment(custody):
  key=custody.attachment(kp,'keys/backup-key.txt').decode().strip()
  require(len(key)==64 and all(c in '0123456789abcdefABCDEF' for c in key))
  storage=custody.kubernetes_secret('uain-env')
+ # The same store custody.s3() uses (SILO on uain-db-1 since 1 December 2026).
+ endpoint=storage.get('UAIN_STORAGE_ENDPOINT',b'').decode() or 'https://nyc3.digitaloceanspaces.com'
+ region=storage.get('UAIN_STORAGE_REGION',b'').decode() or ('nyc3' if 'digitaloceanspaces' in endpoint else 'us-east-1')
  return {'PATH':'/usr/bin:/bin','LANG':'C.UTF-8','UAIN_BACKUP_KEY':key,
- 'UAIN_BACKUP_S3_ENDPOINT':'https://nyc3.digitaloceanspaces.com',
- 'UAIN_BACKUP_S3_BUCKET':'uain','UAIN_BACKUP_S3_REGION':'nyc3',
+ 'UAIN_BACKUP_S3_ENDPOINT':endpoint,
+ 'UAIN_BACKUP_S3_BUCKET':'uain','UAIN_BACKUP_S3_REGION':region,
  'UAIN_BACKUP_S3_ACCESS_KEY_ID':storage['UAIN_STORAGE_ACCESS_KEY_ID'].decode(),
  'UAIN_BACKUP_S3_SECRET_ACCESS_KEY':storage['UAIN_STORAGE_SECRET_ACCESS_KEY'].decode()}
 

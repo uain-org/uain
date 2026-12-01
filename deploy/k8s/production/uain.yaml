@@ -57,7 +57,7 @@ spec:
             - { name: UAIN_TRUSTED_PROXY_HOPS, value: '2' }
             - { name: UAIN_PUBLIC_ORIGIN, value: 'https://uain.global' }
             - { name: UAIN_METRICS_PORT, value: '9464' }
-            - { name: UAIN_STORAGE_ENDPOINT, value: 'https://nyc3.digitaloceanspaces.com' }
+            - { name: UAIN_STORAGE_ENDPOINT, value: 'http://10.98.0.2:9000' }
             - { name: UAIN_STORAGE_BUCKET, value: 'uain' }
             # 30 for reads and 8 for the writer: 10 left ~270 requests a copy
             # queued under load (A/B test, 2026-10-01). Copies x 39 (with the

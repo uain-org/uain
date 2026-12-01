@@ -1,12 +1,16 @@
 /**
- * File storage in an S3-compatible bucket: DigitalOcean Spaces in production
- * (bucket `uain`, nyc3). Set up ahead of need; nothing in the server stores
- * files here yet. `scripts/storage-check.mjs` proves the settings work.
+ * File storage in an S3-compatible bucket: SILO on uain-db-1 in production
+ * (bucket `uain`, http://10.98.0.2:9000 over WireGuard, since 1 December
+ * 2026; DigitalOcean Spaces before). Set up ahead of need; nothing in the
+ * server stores files here yet. `scripts/storage-check.mjs` proves the
+ * settings work.
  *
- * Settings: UAIN_STORAGE_ENDPOINT (https://nyc3.digitaloceanspaces.com),
+ * Settings: UAIN_STORAGE_ENDPOINT (e.g. http://10.98.0.2:9000),
  * UAIN_STORAGE_BUCKET, UAIN_STORAGE_ACCESS_KEY_ID,
  * UAIN_STORAGE_SECRET_ACCESS_KEY, and UAIN_STORAGE_REGION (default
- * us-east-1, which Spaces accepts whatever the datacentre).
+ * us-east-1). A host name endpoint is addressed virtual-hosted style
+ * (bucket.host), which Spaces requires; an IP address endpoint path style
+ * (host/bucket), the only form an address can take.
  *
  * Requests are signed here (AWS Signature Version 4) rather than through the
  * AWS SDK, which would be the largest dependency of the server for three calls.
@@ -37,13 +41,15 @@ const encodeKey = (key: string) =>
 
 export function objectStorage(config: StorageConfig, fetchImpl: typeof fetch = fetch) {
   const base = new URL(config.endpoint);
-  // Virtual-hosted style (bucket.nyc3.digitaloceanspaces.com), which Spaces requires.
-  const host = `${config.bucket}.${base.host}`;
+  // Virtual-hosted style (bucket.nyc3.digitaloceanspaces.com), which Spaces
+  // requires; path style (10.98.0.2:9000/uain) for an IP address.
+  const pathStyle = /^[0-9.]+$|^\[/.test(base.hostname);
+  const host = pathStyle ? base.host : `${config.bucket}.${base.host}`;
   const region = config.region ?? 'us-east-1';
 
   async function request(method: 'GET' | 'PUT' | 'DELETE', key: string, body?: Uint8Array, contentType?: string) {
     if (!key || key.startsWith('/')) throw new Error('An object key is a non-empty path without a leading slash');
-    const path = `/${encodeKey(key)}`;
+    const path = `${pathStyle ? `/${config.bucket}` : ''}/${encodeKey(key)}`;
     const payload = body ?? new Uint8Array();
     const payloadHash = sha256(payload);
     const amzDate = new Date().toISOString().replace(/[-:]|\.\d{3}/g, '');
