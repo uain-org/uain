@@ -1,3 +1,10 @@
+## 2026-12-16 — The Eye on Earth
+
+Open The Eye beside The Earth to see recent model and research discoveries,
+the suggested arm for each, the original source and a proposed test. The
+filter covers all 36 arms. Suggestions stay separate from accepted work
+and have no invented locations.
+
 ## 2026-12-01 — Off-host backups move to SILO on uain-db-1
 
 The `uain` bucket moves from DigitalOcean Spaces (no longer ours) to SILO, the maintained MinIO fork, on uain-db-1 at `http://10.98.0.2:9000`, reachable only over WireGuard. `uain-env` now carries `UAIN_STORAGE_ENDPOINT` (and optionally `UAIN_STORAGE_REGION`).

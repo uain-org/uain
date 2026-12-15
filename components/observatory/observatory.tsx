@@ -4,6 +4,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { MobileNavigation } from '@/components/mobile-navigation';
+import { EyeDiscoveries } from './eye';
 
 const LOOKS = [
   ['normal', 'Normal'],
@@ -310,8 +311,7 @@ export function Observatory() {
         </button>
       </dialog>
 
-      {/* The three pages, after World Monitor's tabs. */}
-      <nav className="obs-pages obs-chrome" aria-label="Observatory pages">
+      <nav className={failed ? 'obs-pages obs-recovery' : 'obs-pages obs-chrome'} aria-label="Observatory pages">
         <button
           type="button"
           data-page-set="map"
@@ -333,6 +333,7 @@ export function Observatory() {
         >
           The Earth
         </button>
+        <EyeDiscoveries failed={!!failed} />
       </nav>
 
       {/* THE LOG: the whole ledger with the world's events, as a timeline. */}

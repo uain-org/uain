@@ -3829,7 +3829,7 @@ export async function startObservatory(root: HTMLElement): Promise<() => void> {
 
   on(window, 'keydown', (e: KeyboardEvent) => {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
-    if (q<HTMLDialogElement>('how').open) return;
+    if (root.querySelector('dialog[open]')) return;
     const typing = (e.target as HTMLElement | null)?.closest?.(
       'input, textarea, select',
     );

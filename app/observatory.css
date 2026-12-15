@@ -2919,3 +2919,220 @@
   top: auto;
   bottom: 92px;
 }
+
+/* The Eye shares the map controls. Its unlocated leads stay off the globe. */
+.obs-pages .obs-eye-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border-color: #67d6d678;
+  color: #90efec;
+}
+
+.obs-pages.obs-recovery {
+  z-index: 1002;
+}
+
+.obs-recovery [data-page-set] {
+  display: none;
+}
+
+.obs-eye {
+  position: fixed;
+  inset: 0 18px 0 auto;
+  box-sizing: border-box;
+  width: min(426px, calc(100vw - 36px));
+  height: min(850px, calc(100dvh - 36px));
+  max-width: none;
+  max-height: none;
+  margin: auto 0;
+  overflow: hidden;
+  border: 1px solid #5685aa80;
+  border-radius: 16px;
+  background: #09141ff7;
+  padding: 0;
+  color: #edf5fc;
+  box-shadow: 0 12px 50px #0008;
+  font: 14px/1.48 system-ui, sans-serif;
+  text-align: left;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.obs-eye::backdrop {
+  background: #01091352;
+}
+
+.obs-eye-body {
+  display: flex;
+  box-sizing: border-box;
+  height: 100%;
+  flex-direction: column;
+  gap: 12px;
+  overflow: auto;
+  padding: 20px;
+}
+
+.obs-eye header,
+.obs-eye h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.obs-eye header {
+  justify-content: space-between;
+}
+
+.obs-eye h2 {
+  margin: 0;
+  font-size: 23px;
+  font-weight: 600;
+}
+
+.obs-eye h2 svg {
+  width: 28px;
+  height: 28px;
+  color: #86ebe8;
+}
+
+.obs-eye button,
+.obs-eye select {
+  border: 1px solid #456582;
+  border-radius: 8px;
+  background: #112436;
+  padding: 7px 10px;
+  color: #eaf5ff;
+  font: 14px/1.4 system-ui, sans-serif;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.obs-eye select {
+  width: 100%;
+  min-height: 40px;
+  text-overflow: ellipsis;
+}
+
+.obs-eye header button {
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  font-size: 24px;
+}
+
+.obs-eye p {
+  margin: 0;
+  color: #c6d6e5;
+}
+
+.obs-eye-list {
+  min-height: 110px;
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #466886 transparent;
+}
+
+.obs-eye-list article {
+  border-top: 1px solid #2a4157;
+  padding: 17px 8px 18px 0;
+  overflow-wrap: anywhere;
+}
+
+.obs-eye-list .obs-eye-mission {
+  margin-bottom: 13px;
+}
+
+.obs-eye-arm {
+  color: #90efec;
+  font: 600 12px/1.5 var(--mono);
+}
+
+.obs-eye h3 {
+  margin: 7px 0;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.obs-eye h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.obs-eye h3 span,
+.obs-eye h3 a:hover {
+  color: #a8caff;
+  text-decoration: underline;
+}
+
+.obs-eye article p {
+  margin-top: 10px;
+}
+
+.obs-eye b {
+  margin-right: 4px;
+  color: #eef6ff;
+  font-weight: 600;
+}
+
+.obs-eye-meta,
+.obs-eye-date,
+.obs-eye small {
+  color: #aac1d6;
+  font-size: 12px;
+}
+
+.obs-eye :focus-visible {
+  outline: 2px solid #90efec;
+  outline-offset: 2px;
+}
+
+@media (min-width: 761px) and (max-width: 1240px) {
+  .obs-pages > button {
+    padding: 7px;
+    font-size: 10px;
+    letter-spacing: 0.05em;
+  }
+
+  .obs-title p span {
+    display: none;
+  }
+}
+
+@media (max-width: 930px) {
+  .obs-actions [data-act='tilt'] {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .obs-pages > button {
+    padding: 6px;
+    letter-spacing: 0.03em;
+  }
+
+  .obs-pages .obs-eye-open {
+    gap: 4px;
+  }
+
+  .obs-eye {
+    inset: auto 0 0;
+    width: 100%;
+    height: 88dvh;
+    border-radius: 16px 16px 0 0;
+  }
+
+  .obs-eye-body {
+    padding: 14px 16px max(14px, env(safe-area-inset-bottom));
+  }
+}
+
+@media (max-height: 530px) {
+  .obs-eye-list {
+    flex: none;
+    overflow: visible;
+  }
+}

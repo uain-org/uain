@@ -466,3 +466,14 @@ Earth is about 12 ms either way).
 The sensor-look shaders, the HUD layout and the console's palette come from
 God's Eye View, © 2026 Bilawal Sidhu, MIT. The licence text is at the top of
 `lib/observatory/shaders.ts`. CesiumJS is Apache-2.0.
+
+## The Eye
+
+Open The Eye from the page controls or use `/earth?eye=1#pg=earth`. A native
+dialog leaves globe state intact and works separately from WebGL. The
+same-origin `/earth/discoveries.json` contains only public titles, source
+links, event types, UTC observation times, proposed tests and 1-based arm
+numbers. The panel resolves the arm names and missions from the 36-arm
+catalogue. It refreshes every five minutes while open, labels partial coverage
+and old snapshots and offers a retry on failure. No sample findings or
+geographic positions are generated. A suggestion does not start a task.
