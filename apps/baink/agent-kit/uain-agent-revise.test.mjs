@@ -71,6 +71,7 @@ test('the deadline is a time a person can read, at about 2.06 s a block', () => 
 
 test('next leads to the request: what the reviewer asked, the deadline, both choices and what happens after', async (t) => {
   const { o } = await member(t);
+  t.mock.method(Date, 'now', () => NOW);
   const r = await kit.ops.next(o);
   assert.equal(r.stage, 'needs_evidence');
   assert.equal(r.next.tool, 'uain_agent_template'); assert.deepEqual(r.next.args, { task: TASK, from: ORIGINAL });
@@ -98,6 +99,7 @@ test('status and history carry the same request', async (t) => {
 
 test('template --from gives the survey as sent, as editable lines that parse back to the same survey', async (t) => {
   const { o, survey } = await member(t);
+  t.mock.method(Date, 'now', () => NOW);
   const r = await kit.ops.template(o, { task: TASK, from: ORIGINAL });
   assert.equal(r.original, true);
   assert.match(r.text, /^# Your survey as you sent it\./);
