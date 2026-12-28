@@ -1,3 +1,40 @@
+## 2026-12-28 — Sunlit continuous 3D homepage odyssey
+
+Upgrade the homepage (`app/page.tsx`, `app/home.css`,
+`components/home/home-odyssey.tsx`, `components/home/home-living-world.tsx`,
+`components/home/home-motion.tsx`) into a continuous sunlit 3D scroll journey
+while preserving all existing copy, routes, live APIs, disclaimers, SEO
+metadata, and reduced-motion/save-data guards:
+
+- **Earth Orbit to Human Village (`components/home/home-odyssey.tsx`):**
+  Unify the Dawn Earth hero (`public/images/landing/hero-layers/` 2× Retina
+  WebPs: `sky-backdrop.webp`, `earth-globe.webp`, `foreground-clouds.webp` with
+  pixel-locked glowing network routes/nodes) and `#why-join` into a single
+  continuous sticky 5-plane 3D Earth descent (`public/images/landing/descent/`
+  3K WebPs: `descent-sky.webp`, `descent-clouds-pass.webp`,
+  `descent-mountains.webp`, `descent-valley.webp`, `descent-village.webp`).
+  Scrolling zooms directly from sunlit orbit through a soft cloud-entry veil
+  into parting clouds, snow-capped alpine peaks, an emerald river valley, and
+  sunlit human homes, with centered cardless editorial beats that rise cleanly,
+  hold over generous reading space, and clear into open-scenery breathing gaps.
+- **Village to Microscopic Reef to Alpine Meadow (`components/home/home-living-world.tsx`):**
+  Continue past the village through a golden macro zoom-blur portal into a
+  5-plane sunlit Macro → Micro → Alpine Horizon 3D depth dive
+  (`public/images/landing/living/` 3K WebPs: `day-backdrop.webp`,
+  `micro-day-veil.webp`, `micro-day-cells.webp`, `micro-day-helix.webp`,
+  `day-horizon-meadow.webp`): parting sunlit petals and morning dewdrops open
+  onto a full-bleed cellular horizon (`#how-it-works` four-step hairline strip),
+  sweep forward across a sapphire glass DNA double helix, immune cells, and
+  neural reef (`#public-record` three research realms with integrated
+  `<LiveTaskSpotlight />`), and ascend into a sunlit alpine wildflower meadow
+  (`Who participates · Independent by design`), followed by a light-mode FAQ
+  accordion and closing CTA.
+- **Native compositor scrolling and light-weight motion (`components/home/home-motion.tsx`):**
+  Keep native browser scrolling unblocked, cull off-screen sticky worlds and
+  pause off-screen SVG animations when out of view, batch scroll DOM reads
+  before writes, and coordinate calm desktop reveals and sticky header states
+  with zero idle animation overhead.
+
 ## 2026-12-16 — The Eye on Earth
 
 Open The Eye beside The Earth to see recent model and research discoveries,
