@@ -353,7 +353,7 @@
 .home-living-track {
   position: relative;
   z-index: 2;
-  height: 460vh;
+  height: 420vh;
   background: #f5faff;
   color: #102c49;
 }
@@ -405,10 +405,11 @@
   z-index: 1;
 }
 .home-living__plane--full {
-  /* Full-bleed edge-to-edge 3K RGBA sunlit microscopic layers (zero cutout hole!) */
-  inset: -2%;
-  width: 104%;
-  height: 104%;
+  /* Full-bleed edge-to-edge 3K RGBA sunlit microscopic layers (4% side/bottom overscan for smooth lateral dolly sweeps) */
+  inset: 4% -4% -4% -4%;
+  width: 108%;
+  height: 100%;
+  transform-origin: 50% 100%;
 }
 .home-living__plane--full img {
   object-position: 50% 100%;
@@ -418,12 +419,15 @@
 }
 .home-living__plane--helix {
   z-index: 3;
+  inset: 11% -4% -4% -4%;
+  height: 93%;
 }
 .home-living__plane--horizon {
   z-index: 4;
-  inset: -2%;
-  width: 104%;
-  height: 104%;
+  inset: -4%;
+  width: 108%;
+  height: 108%;
+  transform-origin: 50% 94%;
 }
 .home-living__plane--horizon img {
   object-position: 50% 92%;
@@ -1177,7 +1181,7 @@
 }
 @media (max-width: 650px) {
   .home-living-track {
-    height: 410vh;
+    height: 380vh;
   }
   .home-living {
     min-height: 600px;
@@ -1255,13 +1259,13 @@
     margin-top: 0.8rem;
   }
   .home-living__plane--cells {
-    inset: 14% -2% auto -2%;
-    width: 104%;
+    inset: 16% -4% auto -4%;
+    width: 108%;
     height: 100%;
   }
   .home-living__plane--helix {
-    inset: 24% -2% auto -2%;
-    width: 104%;
+    inset: 29% -4% auto -4%;
+    width: 108%;
     height: 100%;
   }
   .home-living__live-strip .home-task {

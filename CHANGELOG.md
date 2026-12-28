@@ -1,3 +1,18 @@
+## 2026-12-28 — Continuous camera glide during lower homepage scroll holds
+
+Keep all three lower sunlit 3D stages (`components/home/home-living-world.tsx`,
+`app/home.css`) moving continuously throughout every scroll beat so there are
+no frozen hold plateaus between transitions:
+
+- Add continuous bottom-anchored zoom (`transform-origin: 50% 96%` / `94%`),
+  lateral panoramic dolly sweeps with 4% horizontal overscan, subtle
+  counter-parallax on the sunlit sky backdrop, and gentle editorial beat drift
+  across the cellular horizon (`#how-it-works`), DNA/immune/neural reef
+  (`#public-record`), and alpine meadow (`Who participates`) beats.
+- Tighten the World 2 sticky scroll track (`420vh` desktop / `380vh` mobile)
+  for snappier responsiveness while preserving sky-above-scenery clearances on
+  both desktop and mobile.
+
 ## 2026-12-28 — Sunlit continuous 3D homepage odyssey
 
 Upgrade the homepage (`app/page.tsx`, `app/home.css`,
