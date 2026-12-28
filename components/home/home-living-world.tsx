@@ -108,13 +108,14 @@ function beatEnvelope(
 
   if (u < inEnd) {
     const k = easeOutCubic(u / inEnd);
-    return { opacity: k, shiftY: (1 - k) * 24, active: k > 0.35 };
+    return { opacity: k, shiftY: (1 - k) * 22 + 5, active: k > 0.35 };
   }
   if (!keepAtEnd && u > outStart) {
     const k = easeInCubic((u - outStart) / (1 - outStart));
-    return { opacity: 1 - k, shiftY: -k * 18, active: k < 0.5 };
+    return { opacity: 1 - k, shiftY: -5 - k * 16, active: k < 0.5 };
   }
-  return { opacity: 1, shiftY: 0, active: true };
+  const holdU = clamp((u - inEnd) / (outStart - inEnd), 0, 1);
+  return { opacity: 1, shiftY: (0.5 - holdU) * 10, active: true };
 }
 
 /**
@@ -175,11 +176,13 @@ export function HomeLivingWorld() {
     let curPx = 0;
     let curPy = 0;
     let trackInView = false;
+    let isMobile = window.innerWidth <= 650;
     let cachedTop = 0;
     let cachedSpan = 1;
     let rafId = 0;
 
     const measureTrack = () => {
+      isMobile = window.innerWidth <= 650;
       const rect = track.getBoundingClientRect();
       cachedTop = rect.top + window.scrollY;
       cachedSpan = Math.max(1, rect.height - window.innerHeight);
@@ -222,12 +225,14 @@ export function HomeLivingWorld() {
         }
       }
 
-      const horRise = smoothstep(0.66, 0.82, p);
+      const horRise = smoothstep(0.65, 0.79, p);
+      const horGlide = clamp((p - 0.65) / 0.35, 0, 1);
 
-      // Layer 1: Luminous sunlit sky-alabaster backdrop
+      // Layer 1: Luminous sunlit sky-alabaster backdrop with continuous counter-parallax
       if (backdropRef.current) {
-        const sc = 1.0 + p * 0.05;
-        backdropRef.current.style.transform = `translate3d(${(px * -8).toFixed(1)}px, ${(py * -5 - p * 12).toFixed(1)}px, 0) scale(${sc.toFixed(4)})`;
+        const sc = 1.04 + p * 0.1;
+        const bx = (p - 0.5) * 3.6;
+        backdropRef.current.style.transform = `translate3d(calc(${bx.toFixed(2)}% + ${(px * -10).toFixed(1)}px), ${(py * -6 - p * 40).toFixed(1)}px, 0) scale(${sc.toFixed(4)})`;
         backdropRef.current.style.opacity = (1 - horRise * 0.88).toFixed(4);
       }
 
@@ -246,48 +251,63 @@ export function HomeLivingWorld() {
         }
       }
 
-      // Layer 3: Full-bleed panoramic sunlit emerald-gold cellular longevity horizon (Beat 0 -> fades cleanly as DNA reef rises!)
+      // Layer 3: Full-bleed panoramic sunlit emerald-gold cellular longevity horizon (continuous dolly push + lateral sweep)
       if (cellsRef.current) {
-        const rise = smoothstep(0.02, 0.18, p);
+        const rise = smoothstep(0.02, 0.16, p);
+        const glide = clamp((p - 0.02) / 0.46, 0, 1);
         const fadeOut = 1 - smoothstep(0.35, 0.47, p);
         const op = rise * fadeOut;
         if (op <= 0.005) {
           cellsRef.current.style.visibility = 'hidden';
         } else {
-          const ty = (1 - rise) * 20 - smoothstep(0.32, 0.62, p) * 6;
-          const sc = 0.96 + rise * 0.08 + smoothstep(0.2, 0.6, p) * 0.06;
+          const tx = (glide - 0.5) * 4.0;
+          const ty = isMobile
+            ? (1 - rise) * 16
+            : (1 - rise) * 18;
+          const sc = isMobile
+            ? 1.01 + glide * 0.07
+            : 1.01 + glide * 0.12;
           cellsRef.current.style.visibility = 'visible';
           cellsRef.current.style.opacity = op.toFixed(4);
-          cellsRef.current.style.transform = `translate3d(${(px * 12).toFixed(1)}px, calc(${ty.toFixed(2)}% + ${(py * 6).toFixed(1)}px), 0) scale(${sc.toFixed(4)})`;
+          cellsRef.current.style.transform = `translate3d(calc(${tx.toFixed(2)}% + ${(px * 12).toFixed(1)}px), calc(${ty.toFixed(2)}% + ${(py * 6).toFixed(1)}px), 0) scale(${sc.toFixed(4)})`;
         }
       }
 
-      // Layer 4: Full-bleed panoramic sapphire glass DNA double-helix & coral/neural life-science reef (Beat 1)
+      // Layer 4: Full-bleed panoramic sapphire glass DNA double-helix & coral/neural reef (continuous 3D fly-through across entire Beat 1)
       if (helixRef.current) {
-        const rise = smoothstep(0.30, 0.46, p);
-        const fadeOut = 1 - smoothstep(0.64, 0.74, p);
+        const rise = smoothstep(0.3, 0.44, p);
+        const glide = clamp((p - 0.3) / 0.45, 0, 1);
+        const fadeOut = 1 - smoothstep(0.64, 0.75, p);
         const op = Math.min(1, rise * 1.35) * fadeOut;
         if (op <= 0.005) {
           helixRef.current.style.visibility = 'hidden';
         } else {
-          const ty = (1 - rise) * 32;
-          const sc = 0.95 + rise * 0.11;
+          const tx = (0.5 - glide) * 4.4;
+          const ty = isMobile
+            ? (1 - rise) * 20
+            : (1 - rise) * 22;
+          const sc = isMobile
+            ? 1.01 + glide * 0.07
+            : 1.01 + glide * 0.12;
           helixRef.current.style.visibility = 'visible';
           helixRef.current.style.opacity = op.toFixed(4);
-          helixRef.current.style.transform = `translate3d(${(px * 22).toFixed(1)}px, calc(${ty.toFixed(2)}% + ${(py * 10).toFixed(1)}px), 0) scale(${sc.toFixed(4)})`;
+          helixRef.current.style.transform = `translate3d(calc(${tx.toFixed(2)}% + ${(px * 16).toFixed(1)}px), calc(${ty.toFixed(2)}% + ${(py * 8).toFixed(1)}px), 0) scale(${sc.toFixed(4)})`;
         }
       }
 
-      // Layer 5: Serene Sunlit Alpine Meadow & Chalet Horizon (Beat 2 emergence back into daylight!)
+      // Layer 5: Serene Sunlit Alpine Meadow & Chalet Horizon (continuous push-in all the way to p = 1)
       if (horizonRef.current) {
         if (horRise <= 0.005) {
           horizonRef.current.style.visibility = 'hidden';
         } else {
-          const yOff = (1 - horRise) * 38;
-          const sc = 1.0 + (1 - horRise) * 0.05;
+          const tx = (horGlide - 0.5) * 4.0;
+          const yOff = isMobile
+            ? (1 - horRise) * 28 - horGlide * 6
+            : (1 - horRise) * 32 - horGlide * 14;
+          const sc = 1.01 + horGlide * (isMobile ? 0.09 : 0.14);
           horizonRef.current.style.visibility = 'visible';
           horizonRef.current.style.opacity = horRise.toFixed(4);
-          horizonRef.current.style.transform = `translate3d(${(px * -12).toFixed(1)}px, ${(yOff + py * -6).toFixed(1)}px, 0) scale(${sc.toFixed(4)})`;
+          horizonRef.current.style.transform = `translate3d(calc(${tx.toFixed(2)}% + ${(px * -10).toFixed(1)}px), ${(yOff + py * -6).toFixed(1)}px, 0) scale(${sc.toFixed(4)})`;
         }
       }
 
